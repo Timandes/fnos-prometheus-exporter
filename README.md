@@ -354,3 +354,7 @@ services:
       - "9100:9100"
     restart: unless-stopped
 ```
+
+## 0.5.1 健康检查修复
+
+镜像健康检查改用 Python 标准库访问 `http://127.0.0.1:9100/metrics`，不再依赖未安装的 curl。保持30秒间隔、10秒Docker超时、5秒启动宽限及3次失败判定；HTTP请求自身超时5秒。此检查只确认指标HTTP端点可用，fnOS连接与指标新鲜度仍应由Prometheus单独监控。
